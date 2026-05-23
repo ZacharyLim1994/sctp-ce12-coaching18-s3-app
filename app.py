@@ -8,6 +8,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s - %(message)s"
 )
+
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
@@ -32,6 +33,10 @@ UPLOAD_FORM = """
 </html>
 """
 
+@app.route("/", methods=["GET"])
+def home():
+    return "S3 app is running. Go to /upload"
+
 @app.route("/upload", methods=["GET", "POST"])
 def upload_file():
     if request.method == "GET":
@@ -52,10 +57,6 @@ def upload_file():
     except Exception as exc:
         logger.exception("Error uploading file to S3.")
         return f"Error uploading file: {str(exc)}", 500
-
-@app.route("/", methods=["GET"])
-def home():
-    return "S3 upload app is running. Go to /upload"
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)
